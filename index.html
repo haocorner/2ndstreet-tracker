@@ -578,6 +578,16 @@
     };
     const BRAND_ALIASES = {"YVES SAINT LAURENT":"SAINT LAURENT","BURBERRY LONDON":"BURBERRY"};
     const CN_ALIASES = {"花園派對":"GARDEN PARTY","柏金":"BIRKIN","凱莉":"KELLY","康康":"CONSTANCE","菜籃子":"PICOTIN","馬鞍":"SADDLE","貝殼":"ALMA","凱旋門":"TRIOMPHE","笑臉":"LUGGAGE","雲朵":"POUCH","編織":"CASSETTE","沙漏":"HOURGLASS","機車":"CITY","法棍":"BAGUETTE"};
+    // 型號代碼備援（與 bargain_score.py 同步）：2nd STREET 標題缺型號名稱，
+    // 改以品牌型號代碼分組；只收格式明確的品牌，序號/日期碼/條碼不收
+    const MODEL_CODE_RES = {
+      "LOUIS VUITTON": /\b([MN]\d{5})\b/,
+      "CHANEL": /\b(A\d{5})\b/,
+      "GUCCI": /\b(\d{6})\b/,
+      "SAINT LAURENT": /\b(\d{6})\b/,
+      "BOTTEGA VENETA": /\b(\d{6})\b/,
+      "FENDI": /\b(8B[A-Z]\d{3})\b/
+    };
     function extractModel(brand, title) {
       const raw = title || "";
       const t = raw.toUpperCase().replace(/CITYLINK/g, " ").replace(/【[^】]*店】/g, " ");
@@ -585,13 +595,15 @@
       const cands = MODEL_DICT[brandKey] || [];
       const sizeMatch = t.match(/\b(1[5-9]|2[0-9]|3[0-9]|4[0-5])\b/);
       const size = sizeMatch ? sizeMatch[1] : "";
+      const codeMatch = MODEL_CODE_RES[brandKey] ? t.match(MODEL_CODE_RES[brandKey]) : null;
+      const code = codeMatch ? codeMatch[1] : null;
       for (const [cn, en] of Object.entries(CN_ALIASES)) {
-        if (raw.includes(cn) && cands.includes(en)) return { model: en, size, brandKey };
+        if (raw.includes(cn) && cands.includes(en)) return { model: en, size, brandKey, code };
       }
       for (const m of [...cands].sort((a, b) => b.length - a.length)) {
-        if (t.includes(m)) return { model: m, size, brandKey };
+        if (t.includes(m)) return { model: m, size, brandKey, code };
       }
-      return { model: null, size, brandKey };
+      return { model: null, size, brandKey, code };
     }
     function computeBargainScores(items) {
       // core 已寫入撿漏欄位（即使值是 null）就完全信任 core，不在前端重算，
@@ -603,8 +615,28 @@
         if (!map.has(key)) map.set(key, []);
         map.get(key).push(it);
       };
+      // 先學「型號代碼 -> 型號名稱」對照（至少 2 票且無歧義），與 core 同邏輯
+      const codeVotes = new Map();
       for (const it of items) {
-        const { model, size, brandKey } = extractModel(it.brand, it.title || it.name || "");
+        const { model, brandKey, code } = extractModel(it.brand, it.title || it.name || "");
+        if (!model || !code) continue;
+        const k = `${brandKey}|${code}`;
+        if (!codeVotes.has(k)) codeVotes.set(k, new Map());
+        const v = codeVotes.get(k);
+        v.set(model, (v.get(model) || 0) + 1);
+      }
+      const codeToModel = new Map();
+      for (const [k, v] of codeVotes) {
+        if (v.size === 1 && [...v.values()][0] >= 2) codeToModel.set(k, [...v.keys()][0]);
+      }
+      for (const it of items) {
+        const ex = extractModel(it.brand, it.title || it.name || "");
+        let { model, size } = ex;
+        const { brandKey, code } = ex;
+        if (!model && code) {
+          model = codeToModel.get(`${brandKey}|${code}`) || `CODE:${code}`;
+          size = "";
+        }
         const price = Number(it.price || 0);
         it._modelKey = model ? `${brandKey}|${model}` : null;
         it._sizedKey = model && size ? `${it._modelKey}|${size}` : null;
