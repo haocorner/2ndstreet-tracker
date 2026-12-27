@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>精品包即時圖鑑｜2nd STREET & ECO</title>
-  <meta name="description" content="2nd STREET、ECO Ring、BRAND OFF 精品包即時上架與降價圖鑑，附撿漏行情評分。" />
+  <meta name="description" content="2nd STREET、ECO Ring、BRAND OFF 精品包上架與降價圖鑑，每 30 分鐘掃描更新，附撿漏行情評分。" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="精品包即時圖鑑" />
-  <meta property="og:title" content="精品包即時圖鑑｜新上架・降價・撿漏即時推播" />
-  <meta property="og:description" content="2nd STREET、ECO Ring、BRAND OFF 精品包即時圖鑑：新上架、降價與低於行情的撿漏包款，即時更新。" />
+  <meta property="og:title" content="精品包即時圖鑑｜新上架・降價・撿漏掃描推播" />
+  <meta property="og:description" content="2nd STREET、ECO Ring、BRAND OFF 精品包即時圖鑑：新上架、降價與低於行情的撿漏包款，每 30 分鐘掃描更新（免費版延遲 1 小時）。" />
   <meta property="og:url" content="https://playhere888-cat.github.io/2ndstreet-tracker/" />
   <meta property="og:image" content="https://playhere888-cat.github.io/2ndstreet-tracker/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="精品包即時圖鑑｜新上架・降價・撿漏即時推播" />
-  <meta name="twitter:description" content="2nd STREET、ECO Ring、BRAND OFF 精品包即時圖鑑：新上架、降價與低於行情的撿漏包款，即時更新。" />
+  <meta name="twitter:title" content="精品包即時圖鑑｜新上架・降價・撿漏掃描推播" />
+  <meta name="twitter:description" content="2nd STREET、ECO Ring、BRAND OFF 精品包即時圖鑑：新上架、降價與低於行情的撿漏包款，每 30 分鐘掃描更新（免費版延遲 1 小時）。" />
   <meta name="twitter:image" content="https://playhere888-cat.github.io/2ndstreet-tracker/og-image.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d2b23'/%3E%3Cpath d='M32 12 L48 32 L32 52 L16 32 Z' fill='%23d3af6a'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -355,12 +355,12 @@
     <div class="eyebrow">Maison Selection · Taipei</div>
     <h1>精品包即時圖鑑</h1>
     <div class="rule" aria-hidden="true">◆</div>
-    <div class="tagline">三站聚合・撿漏評分・免費延遲 1 小時，即時版先看</div>
+    <div class="tagline">三站聚合・撿漏評分・免費延遲 1 小時，付費版掃到先看</div>
     <div class="meta" id="metaInfo">載入中…</div>
     <div class="view-stats" id="viewStats" aria-live="polite"></div>
     <div class="title-actions">
       <button class="action-btn primary" id="followToggleBtn" type="button">🔔 追蹤上新<span class="follow-count zero" id="followCountBadge">0</span></button>
-      <a class="action-btn" href="https://t.me/playhere888_trial2_bot" target="_blank" rel="noopener noreferrer">免費試用 2 天即時推播</a>
+      <a class="action-btn" href="https://t.me/playhere888_trial2_bot" target="_blank" rel="noopener noreferrer">免費試用 2 天付費頻道推播</a>
       <a class="action-btn" href="proof.html">🏆 撿漏戰績</a>
       <button class="action-btn" id="notifyToggleBtn" type="button">訂閱通知</button>
       <button class="action-btn" id="refreshBtn" type="button">重新整理</button>
@@ -368,8 +368,8 @@
   </header>
 
   <section class="notify-panel" id="notifyPanel">
-    <div class="panel-title">訂閱即時通知</div>
-    <div class="notify-help">免費圖鑑延遲 1 小時、免費頻道延遲 2 小時；訂閱付費頻道，商品一上架或降價就即時通知你。</div>
+    <div class="panel-title">訂閱推播通知</div>
+    <div class="notify-help">免費圖鑑延遲 1 小時、免費頻道延遲 2 小時；付費頻道每 30 分鐘掃描一輪（08:00–20:00 台北時間，09 點不掃），掃到新上架、降價或撿漏就推播。</div>
     <div class="notify-row" id="subJoinBtns"></div>
     <details class="admin-box">
       <summary>管理者：目前推播狀態</summary>
@@ -388,7 +388,7 @@
 
   <section class="follow-panel" id="followPanel">
     <div class="panel-title">我的追蹤上新</div>
-    <div class="follow-help" id="followHelp">追蹤品牌或關鍵字，回來時只看上次造訪後的新上架。<span id="followDelayText">免費版延遲 1 小時，即時上新推播在訂閱頻道。</span></div>
+    <div class="follow-help" id="followHelp">追蹤品牌或關鍵字，回來時只看上次造訪後的新上架。<span id="followDelayText">免費版延遲 1 小時，掃描上新推播在付費頻道（每 30 分鐘一輪）。</span></div>
     <div class="follow-add-row">
       <select class="select-control" id="followBrandSelect" aria-label="追蹤品牌">
         <option value="">選擇品牌</option>
@@ -413,7 +413,7 @@
     <div class="follow-add-row">
       <button class="follow-view-btn" id="followViewBtn" type="button">查看追蹤上新（0）</button>
       <button class="follow-seen-btn" id="followSeenBtn" type="button">標記已看</button>
-      <a class="join-btn" href="https://t.me/playhere888_trial2_bot" target="_blank" rel="noopener noreferrer">免費試用 2 天即時推播 →</a>
+      <a class="join-btn" href="https://t.me/playhere888_trial2_bot" target="_blank" rel="noopener noreferrer">免費試用 2 天付費頻道推播 →</a>
     </div>
     <div class="follow-help" id="followBaselineText"></div>
   </section>
@@ -487,7 +487,7 @@
     <span id="followBarText"></span>
     <button class="follow-seen-btn" id="followBarSeenBtn" type="button">標記已看</button>
     <button class="follow-add-btn" id="followBarManageBtn" type="button">管理追蹤</button>
-    <a href="https://t.me/playhere888_trial2_bot" target="_blank" rel="noopener noreferrer">免費試用 2 天即時推播 →</a>
+    <a href="https://t.me/playhere888_trial2_bot" target="_blank" rel="noopener noreferrer">免費試用 2 天付費頻道推播 →</a>
   </div>
 
   <main>
@@ -807,7 +807,7 @@
       const bar = document.getElementById("followBar");
       bar.classList.toggle("open", state.status === "follow");
       document.getElementById("followBarText").textContent =
-        `🔔 追蹤上新 ${n} 件・${baseText} 免費版延遲 1 小時，即時上新推播在訂閱頻道。`;
+        `🔔 追蹤上新 ${n} 件・${baseText} 免費版延遲 1 小時，掃描上新推播在付費頻道（每 30 分鐘一輪）。`;
       return n;
     }
     function markFollowSeen() {
@@ -1124,7 +1124,7 @@
         if (prevFollowBrand && brands.includes(prevFollowBrand)) followBrandEl.value = prevFollowBrand;
         if (data.public_delay_hours > 0) {
           document.getElementById("followDelayText").textContent =
-            `免費版延遲 ${data.public_delay_hours} 小時，即時上新推播在訂閱頻道。`;
+            `免費版延遲 ${data.public_delay_hours} 小時，掃描上新推播在付費頻道（每 30 分鐘一輪）。`;
         }
 
         render();
@@ -1146,7 +1146,7 @@
     // 公開訂閱連結：要換頻道時改這裡
     const SUBSCRIBE_CHANNELS = [
       // url 留空 = 尚未開放；status 對應推播平台（tg / dc），用來顯示是否暫停
-      { key: "tgpaid", status: "tg", name: "TG 訂閱通知", url: "https://t.me/+d__71oDMY443Y2Vl", label: "訂閱 Telegram 即時頻道" },
+      { key: "tgpaid", status: "tg", name: "TG 訂閱通知", url: "https://t.me/+d__71oDMY443Y2Vl", label: "訂閱 Telegram 推播頻道" },
     ];
     let channelActive = {};
 
