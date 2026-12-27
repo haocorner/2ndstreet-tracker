@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>撿漏戰績｜精品包即時圖鑑</title>
+  <meta name="description" content="二手精品進貨雷達的真實紀錄：2nd STREET、ECO Ring、BRAND OFF 三站聚合，低於同款行情 40% 以上的包款每天標出，附歷史快照戰績與評分方法。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="精品包即時圖鑑" />
+  <meta property="og:title" content="撿漏戰績｜低於同款行情 40%+ 的精品包，每天標出來" />
+  <meta property="og:description" content="給二手精品賣家的進貨雷達：三站聚合、撿漏評分、即時推播。附 2026/12/17–12/27 真實快照戰績，消失不等於售出，方法全公開。" />
+  <meta property="og:url" content="https://playhere888-cat.github.io/2ndstreet-tracker/proof.html" />
+  <meta property="og:image" content="https://playhere888-cat.github.io/2ndstreet-tracker/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="撿漏戰績｜精品包即時圖鑑" />
+  <meta name="twitter:description" content="低於同款行情 40%+ 的精品包每天標出來，附真實快照戰績與評分方法。" />
+  <meta name="twitter:image" content="https://playhere888-cat.github.io/2ndstreet-tracker/og-image.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d2b23'/%3E%3Cpath d='M32 12 L48 32 L32 52 L16 32 Z' fill='%23d3af6a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3eee1; --surface: #fbf8ef; --ink: #0d2b23; --muted: #6e7a6c;
+      --hairline: #d9d2ba; --gold: #a8823f; --gold-soft: #ece1c6; --drop: #b3402e;
+      --thumb-bg: #e8e2cd; --emerald: #0d2b23; --emerald-deep: #08201a;
+      --champagne: #d3af6a; --sand: #efe6cf;
+      --serif: "Cormorant Garamond", "Noto Serif TC", "Songti TC", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #081a15; --surface: #0e2a21; --ink: #efe6cf; --muted: #a9b3a2;
+        --hairline: #2a4a3e; --gold: #d3af6a; --gold-soft: #1d3d31; --thumb-bg: #14332a; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+    .masthead { background: linear-gradient(180deg, var(--emerald) 0%, var(--emerald-deep) 100%);
+      color: var(--sand); text-align: center; padding: 34px 18px 28px; border-bottom: 2px solid var(--champagne); }
+    .eyebrow { font-size: .68rem; letter-spacing: .34em; text-indent: .34em; text-transform: uppercase; color: var(--champagne); }
+    h1 { font-family: var(--serif); font-size: 2.1rem; margin: 10px 0 6px; letter-spacing: .06em; }
+    .tagline { font-size: .92rem; letter-spacing: .05em; opacity: .92; max-width: 640px; margin: 0 auto; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+    .cta { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 22px; border-radius: 999px;
+      text-decoration: none; font-size: .92rem; font-weight: 700; letter-spacing: .04em; }
+    .cta.primary { background: var(--champagne); color: var(--emerald-deep); }
+    .cta.ghost { border: 1px solid var(--champagne); color: var(--sand); }
+    main { max-width: 1080px; margin: 0 auto; padding: 26px 16px 10px; }
+    h2 { font-family: var(--serif); font-size: 1.45rem; margin: 34px 0 4px; letter-spacing: .05em; }
+    h2:first-child { margin-top: 4px; }
+    .sub { color: var(--muted); font-size: .88rem; margin: 0 0 16px; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 720px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 16px 14px; text-align: center; }
+    .stat .num { font-family: var(--serif); font-size: 1.9rem; font-weight: 700; color: var(--gold); line-height: 1.15; }
+    .stat .lab { font-size: .8rem; color: var(--muted); letter-spacing: .06em; margin-top: 2px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .card .thumb { background: var(--thumb-bg); aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card .thumb .noimg { color: var(--muted); font-size: .8rem; letter-spacing: .2em; }
+    .card .body { padding: 13px 15px 15px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .brand { font-size: .72rem; letter-spacing: .22em; color: var(--gold); font-weight: 700; text-transform: uppercase; }
+    .name { font-size: .95rem; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+    .price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+    .price { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; }
+    .median { color: var(--muted); font-size: .82rem; text-decoration: line-through; }
+    .off { background: var(--gold); color: #fff; font-weight: 700; font-size: .78rem; border-radius: 999px; padding: 2px 10px; }
+    .meta-line { font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
+    .status { font-size: .82rem; font-weight: 700; color: var(--drop); }
+    .status.live { color: var(--gold); }
+    .card a.src { margin-top: auto; padding-top: 8px; color: var(--gold); font-size: .86rem; font-weight: 700; text-decoration: none; }
+    .note { background: var(--gold-soft); border: 1px solid var(--hairline); border-radius: 14px; padding: 14px 18px; font-size: .9rem; margin: 16px 0; }
+    .method { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 16px 20px; font-size: .93rem; }
+    .method li { margin: 6px 0; }
+    .daily { display: flex; align-items: flex-end; gap: 6px; height: 110px; margin: 14px 0 4px; }
+    .daily .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .daily .bar { width: 100%; max-width: 44px; background: linear-gradient(180deg, var(--champagne), var(--gold)); border-radius: 6px 6px 0 0; }
+    .daily .bar-num { font-size: .78rem; font-weight: 700; color: var(--gold); }
+    .daily .bar-day { font-size: .68rem; color: var(--muted); }
+    .steps { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 720px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+    .step { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 16px; font-size: .92rem; }
+    .step .n { font-family: var(--serif); font-size: 1.6rem; color: var(--gold); font-weight: 700; }
+    footer.site-foot { margin-top: 36px; padding: 30px 20px 40px; text-align: center;
+      background: linear-gradient(180deg, var(--emerald) 0%, var(--emerald-deep) 100%);
+      border-top: 2px solid var(--champagne); color: var(--sand); }
+    .legal-note { max-width: 760px; margin: 0 auto; text-align: left; font-size: .74rem; line-height: 1.9;
+      color: color-mix(in srgb, var(--sand) 82%, transparent); }
+    .legal-note .legal-title { display: block; text-align: center; margin: 18px 0 8px;
+      font-size: .74rem; letter-spacing: .3em; text-indent: .3em; color: var(--champagne); }
+    .legal-note p { margin: 0 0 6px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0 4px; }
+    .contact-link { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 18px;
+      border: 1px solid color-mix(in srgb, var(--champagne) 65%, transparent); border-radius: 999px;
+      color: var(--sand); text-decoration: none; font-size: .82rem; }
+    @media (max-width: 767px) { h1 { font-size: 1.72rem; } .masthead { padding: 24px 14px 20px; } }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="eyebrow">Maison Selection · Taipei</div>
+    <h1>撿漏戰績</h1>
+    <p class="tagline">給二手精品賣家的進貨雷達：2nd STREET、ECO Ring、BRAND OFF 三站聚合，低於同款行情 40% 以上的包，每天被標出來。這頁是真實紀錄，不是廣告話術。</p>
+    <div class="cta-row">
+      <a class="cta primary" href="https://t.me/playhere888_trial2_bot" target="_blank" rel="noopener noreferrer">免費試用 2 天即時推播 →</a>
+      <a class="cta ghost" href="./">看即時圖鑑</a>
+    </div>
+  </header>
+
+  <main>
+    <h2>現在還在架上的撿漏</h2>
+    <p class="sub" id="liveSub">載入最新資料中…</p>
+    <div class="stats" id="liveStats"></div>
+    <div class="note">免費圖鑑延遲 1 小時，你在這頁看到的好包，可能已經被即時推播的人先下手。訂閱頻道是商品一上架或降價就通知，試用 2 天免費。</div>
+    <div class="grid" id="liveGrid"></div>
+    <p class="sub" style="margin-top:14px">上面只挑信心中／高、樣本數 ≥ 8、價格 ≥ NT$5,000、低於行情 40–70% 的案例；全部撿漏在<a href="./" style="color:var(--gold);font-weight:700">圖鑑的 🔥 篩選</a>裡。低於行情超過 65% 的，品相請先確認。</p>
+
+    <h2>歷史戰績：2026/12/17 – 12/27</h2>
+    <p class="sub">用這 11 天每天約 19:35–20:05（台北時間）存下的公開資料快照重建，每個數字都查得到出處。</p>
+    <div class="stats">
+      <div class="stat"><div class="num">91</div><div class="lab">期間出現過的 🔥 撿漏（不重複）</div></div>
+      <div class="stat"><div class="num">-58.3%</div><div class="lab">撿漏低於同款中位的中位數</div></div>
+      <div class="stat"><div class="num">61–76</div><div class="lab">每天在架的 🔥 件數</div></div>
+      <div class="stat"><div class="num">13</div><div class="lab">12/27 快照已不在架上</div></div>
+    </div>
+    <div class="daily" id="dailyBars" aria-label="每日撿漏件數"></div>
+    <p class="sub">每天約 20:00 快照的 🔥 件數。91 件裡 78 件到 12/27 還在架上（可以慢慢挑），13 件已經消失——消失可能是售出、下架或來源站調整，我們不宣稱成交，只陳述快照事實。</p>
+
+    <h2>已消失的案例（精選 9 件）</h2>
+    <p class="sub">篩選標準：信心中／高、樣本數 ≥ 12、價格 ≥ NT$8,500、低於行情 40–73%。價格與中位是它被標為撿漏那天的快照值。</p>
+    <div class="grid">
+          <article class="card">
+            <div class="thumb"><img src="https://storage.googleapis.com/inventory.eco-ring.com.sg/T90GTaOPTWS/320" alt="CHRISTIAN DIOR" loading="lazy" onerror="this.parentNode.innerHTML='<span class=noimg>NO IMAGE</span>'" /></div>
+            <div class="body">
+              <div class="brand">CHRISTIAN DIOR · ECO</div>
+              <div class="name">Dior 迪奧 Saddle 經典馬鞍系列 Oblique 緹花老花 兩用斜背鍊帶包 / WOC 附拆卸式小包/卡夾</div>
+              <div class="price-row"><span class="price">NT$13,000</span><span class="median">NT$47,400</span><span class="off">-73%</span></div>
+              <div class="meta-line">同款中位 NT$47,400（樣本 n=14，信心中）</div>
+              <div class="status">12/17 被標為撿漏，隔日快照已消失；12/27 已不在架上（消失≠售出）</div>
+              <a class="src" href="https://shop.eco-ring.com.tw/shop/bag/dior-saddle-oblique-woc-267001856" target="_blank" rel="noopener noreferrer">來源站原連結 →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb"><img src="https://storage.googleapis.com/inventory.eco-ring.com.sg/T1q0cEKUwgQ/320" alt="LOUIS VUITTON" loading="lazy" onerror="this.parentNode.innerHTML='<span class=noimg>NO IMAGE</span>'" /></div>
+            <div class="body">
+              <div class="brand">LOUIS VUITTON · ECO</div>
+              <div class="name">LOUIS VUITTON 路易威登 老花Palm Springs Mini後背包 M44873 RFID</div>
+              <div class="price-row"><span class="price">NT$18,500</span><span class="median">NT$64,800</span><span class="off">-72%</span></div>
+              <div class="meta-line">同款中位 NT$64,800（樣本 n=14，信心中）</div>
+              <div class="status">12/19 被標為撿漏，最後出現在 12/22 快照；12/27 已不在架上（消失≠售出）</div>
+              <a class="src" href="https://shop.eco-ring.com.tw/shop/bag/louis-vuitton-palm-springs-mini-m44873-rfid-267004178" target="_blank" rel="noopener noreferrer">來源站原連結 →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb"><img src="https://storage.googleapis.com/inventory.eco-ring.com.sg/TvRKZblwCZX/320" alt="GUCCI" loading="lazy" onerror="this.parentNode.innerHTML='<span class=noimg>NO IMAGE</span>'" /></div>
+            <div class="body">
+              <div class="brand">GUCCI · ECO</div>
+              <div class="name">GUCCI 古馳 Ophidia 白色老花腰包 575082</div>
+              <div class="price-row"><span class="price">NT$8,500</span><span class="median">NT$29,300</span><span class="off">-71%</span></div>
+              <div class="meta-line">同款中位 NT$29,300（樣本 n=24，信心高）</div>
+              <div class="status">12/17 被標為撿漏，隔日快照已消失；12/27 已不在架上（消失≠售出）</div>
+              <a class="src" href="https://shop.eco-ring.com.tw/shop/bag/gucci-ophidia-575082-267003767" target="_blank" rel="noopener noreferrer">來源站原連結 →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb"><img src="https://storage.googleapis.com/inventory.eco-ring.com.sg/TbSnOm2FtXh/320" alt="LOUIS VUITTON" loading="lazy" onerror="this.parentNode.innerHTML='<span class=noimg>NO IMAGE</span>'" /></div>
+            <div class="body">
+              <div class="brand">LOUIS VUITTON · ECO</div>
+              <div class="name">LOUIS VUITTON 路易威登 Idylle 系列 Speedy Bandoulière 30 兩用包 M56703 （無鑰匙）</div>
+              <div class="price-row"><span class="price">NT$10,500</span><span class="median">NT$35,800</span><span class="off">-71%</span></div>
+              <div class="meta-line">同款中位 NT$35,800（樣本 n=19，信心高）</div>
+              <div class="status">12/19 被標為撿漏，隔日快照已消失；12/27 已不在架上（消失≠售出）</div>
+              <a class="src" href="https://shop.eco-ring.com.tw/shop/bag/louis-vuitton-idylle-speedy-bandouli-re-30-m56703-267004211" target="_blank" rel="noopener noreferrer">來源站原連結 →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb"><img src="https://storage.googleapis.com/inventory.eco-ring.com.sg/Tt1HuOgI6zA/320" alt="LOUIS VUITTON" loading="lazy" onerror="this.parentNode.innerHTML='<span class=noimg>NO IMAGE</span>'" /></div>
+            <div class="body">
+              <div class="brand">LOUIS VUITTON · ECO</div>
+              <div class="name">LOUIS VUITTON 路易威登 老花 Neverfull MM 中款托特包 OLD VERSION M40156</div>
+              <div class="price-row"><span class="price">NT$13,800</span><span class="median">NT$39,800</span><span class="off">-65%</span></div>
+              <div class="meta-line">同款中位 NT$39,800（樣本 n=15，信心中）</div>
+              <div class="status">12/20 被標為撿漏，最後出現在 12/26 快照；12/27 已不在架上（消失≠售出）</div>
+              <a class="src" href="https://shop.eco-ring.com.tw/shop/bag/louis-vuitton-neverfull-mm-old-version-m40156-267004215" target="_blank" rel="noopener noreferrer">來源站原連結 →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb"><img src="https://tokyotw.brandoff.tw/Contents/ProductImages/0/2166600071272_L.jpg" alt="LOUIS VUITTON" loading="lazy" onerror="this.parentNode.innerHTML='<span class=noimg>NO IMAGE</span>'" /></div>
+            <div class="body">
+              <div class="brand">LOUIS VUITTON · BRAND OFF</div>
+              <div class="name">LOUIS VUITTON LV 路易威登 Speedy 30 手提包 棕色 原花帆布 M41526</div>
+              <div class="price-row"><span class="price">NT$14,800</span><span class="median">NT$35,800</span><span class="off">-59%</span></div>
+              <div class="meta-line">同款中位 NT$35,800（樣本 n=18，信心高）</div>
+              <div class="status">12/17 被標為撿漏，最後出現在 12/23 快照；12/27 已不在架上（消失≠售出）</div>
+              <a class="src" href="https://tokyotw.brandoff.tw/Form/Product/ProductDetail.aspx?shop=0&amp;pid=2166600071272" target="_blank" rel="noopener noreferrer">來源站原連結 →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb"><img src="https://storage.googleapis.com/inventory.eco-ring.com.sg/TtzyYHO28VF/320" alt="LOUIS VUITTON" loading="lazy" onerror="this.parentNode.innerHTML='<span class=noimg>NO IMAGE</span>'" /></div>
+            <div class="body">
+              <div class="brand">LOUIS VUITTON · ECO</div>
+              <div class="name">LOUIS VUITTON 路易威登 老花NEO NOE 肩斜2WAY水桶包 M44021</div>
+              <div class="price-row"><span class="price">NT$22,000</span><span class="median">NT$49,800</span><span class="off">-56%</span></div>
+              <div class="meta-line">同款中位 NT$49,800（樣本 n=12，信心中）</div>
+              <div class="status">12/17 被標為撿漏，隔日快照已消失；12/27 已不在架上（消失≠售出）</div>
+              <a class="src" href="https://shop.eco-ring.com.tw/shop/bag/louis-vuitton-neo-noe-2way-m44021-267002842" target="_blank" rel="noopener noreferrer">來源站原連結 →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb"><img src="https://storage.googleapis.com/inventory.eco-ring.com.sg/TA0jwoHbLNZ/320" alt="BOTTEGA VENETA" loading="lazy" onerror="this.parentNode.innerHTML='<span class=noimg>NO IMAGE</span>'" /></div>
+            <div class="body">
+              <div class="brand">BOTTEGA VENETA · ECO</div>
+              <div class="name">BOTTEGA VENETA 寶緹嘉 深藍色Intrecciato 經典編織斜背包</div>
+              <div class="price-row"><span class="price">NT$9,000</span><span class="median">NT$19,800</span><span class="off">-54%</span></div>
+              <div class="meta-line">同款中位 NT$19,800（樣本 n=33，信心高）</div>
+              <div class="status">12/17 被標為撿漏，最後出現在 12/21 快照；12/27 已不在架上（消失≠售出）</div>
+              <a class="src" href="https://shop.eco-ring.com.tw/shop/bag/bottega-veneta-intrecciato-267003708" target="_blank" rel="noopener noreferrer">來源站原連結 →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb"><img src="https://storage.googleapis.com/inventory.eco-ring.com.sg/T9zPSGTRnw4/320" alt="CELINE" loading="lazy" onerror="this.parentNode.innerHTML='<span class=noimg>NO IMAGE</span>'" /></div>
+            <div class="body">
+              <div class="brand">CELINE · ECO</div>
+              <div class="name">CELINE 經典凱旋門triomphe斜背小包 Wallet ON Strap</div>
+              <div class="price-row"><span class="price">NT$17,500</span><span class="median">NT$36,800</span><span class="off">-52%</span></div>
+              <div class="meta-line">同款中位 NT$36,800（樣本 n=45，信心高）</div>
+              <div class="status">12/17 被標為撿漏，最後出現在 12/24 快照；12/27 已不在架上（消失≠售出）</div>
+              <a class="src" href="https://shop.eco-ring.com.tw/shop/bag/celine-triomphe-wallet-on-strap-267003534" target="_blank" rel="noopener noreferrer">來源站原連結 →</a>
+            </div>
+          </article>
+    </div>
+
+    <h2>評分方法（公開版）</h2>
+    <div class="method">
+      <ul style="margin:0;padding-left:20px">
+        <li>同品牌、同型號分組；同尺寸樣本夠多時優先用同尺寸（Speedy 20 和 30 行情差一倍，不能混算）。</li>
+        <li>行情 = 該組在架商品價格的<b>中位數</b>，樣本至少 5 件才評分；低於中位 40% 以上標 🔥 撿漏。</li>
+        <li>信心依樣本數與價格分散程度分高／中／低，卡片上都標了樣本數 n，你可以自己判斷可不可信。</li>
+        <li>中位數是在架價格分布，<b>不是成交價</b>，也不保證轉售獲利；品相、配件、真偽請自行向來源站確認。</li>
+      </ul>
+    </div>
+
+    <h2>怎麼試用</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div>點試用機器人，拿到一次性邀請連結，加入即時推播頻道。</div>
+      <div class="step"><div class="n">2</div>免費試用 2 天：新上架、降價、🔥 撿漏即時通知，不用先付費。</div>
+      <div class="step"><div class="n">3</div>試用結束自動退出；覺得進貨用得上，再訂閱續用。</div>
+    </div>
+    <div class="cta-row" style="margin-top:22px">
+      <a class="cta primary" href="https://t.me/playhere888_trial2_bot" target="_blank" rel="noopener noreferrer">免費試用 2 天即時推播 →</a>
+      <a class="cta ghost" href="./" style="border-color:var(--gold);color:var(--ink)">看即時圖鑑</a>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="legal-note">
+      <span class="legal-title">免責聲明</span>
+      <p>本站為第三方資訊整理工具，非 2nd STREET、ECO Ring、BRAND OFF 及各精品品牌之官方網站，與上述業者及品牌之間亦無合作、代理或授權關係。商品圖片、品牌名稱與商標權均歸各原權利人所有。</p>
+      <p>商品價格、庫存與品相狀態以原銷售網站之即時資訊為準；本站不販售商品、不經手交易，亦不保證商品之真偽與品相。</p>
+      <p>「撿漏」評分與行情中位為同款在架價格分布估計（下架不等於成交，非成交價），僅供參考，不構成購買建議，亦不保證轉售獲利。歷史案例為公開資料快照重建，消失原因未經來源站證實。</p>
+      <span class="legal-title">聯絡方式</span>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:muse-84tc@muse.ai">✉ muse-84tc@muse.ai</a>
+        <a class="contact-link" href="https://t.me/playhere888_trial2_bot" target="_blank" rel="noopener">Telegram 試用／客服機器人</a>
+        <a class="contact-link" href="./">精品包即時圖鑑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "#");
+    const money = (n) => "NT$" + Number(n || 0).toLocaleString("en-US");
+    const SRC = { "2ndstreet": "2ND STREET", eco: "ECO", brandoff: "BRAND OFF" };
+    const srcOf = (it) => { const s = String(it.source || "").toLowerCase();
+      if (s === "brandoff" || s === "brand off") return "brandoff";
+      return (s === "eco" || s === "ecoring" || s === "eco-ring" || it.tags?.includes("eco")) ? "eco" : "2ndstreet"; };
+    const confLab = { high: "信心高", medium: "信心中", low: "信心低" };
+
+    // 每日 🔥 件數（2026/12/17–12/27 每日約 20:00 快照實算）
+    const DAILY = [["12/17",66],["12/18",61],["12/19",63],["12/20",66],["12/21",64],["12/22",64],["12/23",63],["12/24",62],["12/25",61],["12/26",62],["12/27",76]];
+    document.getElementById("dailyBars").innerHTML = DAILY.map(([d, n]) =>
+      `<div class="bar-wrap"><div class="bar-num">${n}</div><div class="bar" style="height:${Math.round(n / 76 * 68)}px"></div><div class="bar-day">${d}</div></div>`).join("");
+
+    async function loadLive() {
+      const sub = document.getElementById("liveSub");
+      try {
+        const res = await fetch("results.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+        const items = data.items || [];
+        const bargains = items.filter((i) => (i.discount_pct || 0) >= 40);
+        const scorable = items.filter((i) => i.market_median).length;
+        const discs = bargains.map((i) => i.discount_pct).sort((a, b) => a - b);
+        const med = discs.length ? discs[Math.floor(discs.length / 2)] : 0;
+        sub.textContent = `資料更新 ${data.updated || ""}（免費版延遲 ${data.public_delay_hours ?? 1} 小時）`;
+        document.getElementById("liveStats").innerHTML = [
+          [items.length.toLocaleString("en-US"), "三站在架商品"],
+          [scorable.toLocaleString("en-US"), "可評分（有同款行情）"],
+          [bargains.length, "🔥 撿漏在架中"],
+          ["-" + med.toFixed(1) + "%", "撿漏低於中位的中位數"],
+        ].map(([n, l]) => `<div class="stat"><div class="num">${n}</div><div class="lab">${l}</div></div>`).join("");
+        const top = bargains
+          .filter((i) => ["medium", "high"].includes(i.confidence) && (i.sample_size || 0) >= 8 && i.discount_pct <= 70 && i.price >= 5000)
+          .sort((a, b) => b.discount_pct - a.discount_pct)
+          .slice(0, 12);
+        document.getElementById("liveGrid").innerHTML = top.map((i) => `
+          <article class="card">
+            <div class="thumb">${i.img ? `<img src="${esc(safeUrl(i.img))}" alt="${esc(i.brand || "")}" loading="lazy" onerror="this.parentNode.innerHTML='<span class=noimg>NO IMAGE</span>'" />` : '<span class="noimg">NO IMAGE</span>'}</div>
+            <div class="body">
+              <div class="brand">${esc(i.brand || "")} · ${SRC[srcOf(i)]}</div>
+              <div class="name">${esc(i.name || "")}</div>
+              <div class="price-row"><span class="price">${money(i.price)}</span><span class="median">${money(i.market_median)}</span><span class="off">-${Math.round(i.discount_pct)}%</span></div>
+              <div class="meta-line">同款中位 ${money(i.market_median)}（樣本 n=${i.sample_size}，${confLab[i.confidence] || ""}）${i.discount_pct >= 65 ? "・品相請先確認" : ""}</div>
+              <div class="status live">目前在架（免費版延遲 ${data.public_delay_hours ?? 1} 小時）</div>
+              <a class="src" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">到來源站看這顆 →</a>
+            </div>
+          </article>`).join("") || '<p class="sub">目前沒有符合精選標準的撿漏，去圖鑑看全部 🔥。</p>';
+      } catch (e) {
+        sub.textContent = "即時資料載入失敗，請到圖鑑查看最新撿漏。";
+        document.getElementById("liveGrid").innerHTML = '<p class="sub"><a href="./" style="color:var(--gold);font-weight:700">開啟精品包即時圖鑑 →</a></p>';
+      }
+    }
+    loadLive();
+  </script>
+</body>
+</html>
