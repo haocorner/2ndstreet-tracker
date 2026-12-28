@@ -561,130 +561,11 @@
     // 新上架標籤只保留 NEW_DAYS（3 天）：以爬蟲算好的 is_new 為準；舊資料沒有這個欄位時才看分類
     const isNew = (item) => !isDrop(item) && Boolean(item.is_new ?? item.tags?.includes("new"));
 
-    // ---- 撿漏評分（與 core 的 bargain_score.py 同邏輯；資料已有欄位就完全用資料的）----
-    const MODEL_DICT = {
-      "LOUIS VUITTON": ["SPEEDY","NEVERFULL","ALMA","MULTI POCHETTE","POCHETTE ACCESSOIRES","POCHETTE","ON THE GO","ONTHEGO","DAUPHINE","TWIST","PETITE MALLE","KEEPALL","NOE","BUCKET","FELICIE","EASY POUCH","GRACEFUL","ARTSY","FAVORITE","CROISETTE","PASSY","VAVIN","LOCKME","CAPUCINES","CITY STEAMER","NEONOE","PALM SPRINGS","MUSETTE","MONTSOURIS","CHRISTOPHER","CITE"],
-      "CHANEL": ["CLASSIC FLAP","FLAP","BOY","WALLET ON CHAIN","WOC","GABRIELLE","19 BAG","22 BAG","DEAUVILLE","COCO HANDLE","TRENDY CC","VANITY","MINI SQUARE","CAMERA","HOBO","GRAND SHOPPING","BIARRITZ","MEDALLION"],
-      "HERMES": ["BIRKIN","KELLY","CONSTANCE","GARDEN PARTY","PICOTIN","EVELYNE","LINDY","BOLIDE","HERBAG","ROULIS","HALZAN","GETA","TOOLBOX","CABAG","VICTORIA","PLUME","TRIM","ZIPENGO","IN-THE-LOOP","FOURBI"],
-      "GUCCI": ["OPHIDIA","MARMONT","DIONYSUS","JACKIE","HORSEBIT","BLONDIE","BAMBOO","PADLOCK","SYLVIE","RAJAH","ZUMI","DIANA","ATTACHE","SAVOY","EMBLEM"],
-      "CHRISTIAN DIOR": ["SADDLE","BOOK TOTE","LADY DIOR","DIORAMA","MONTAIGNE","CARO","BOBBY","DIORISSIMO","MISS DIOR","DIOR ADDICT","TOUJOURS"],
-      "CELINE": ["TEEN TRIOMPHE","TRIOMPHE","LUGGAGE","BELT BAG","AVA","16 BAG","CABAS","PHANTOM","TRAPEZE","CLASSIC BOX","BOX BAG","BOOGIE","CLAUDE","BESACE"],
-      "PRADA": ["RE-EDITION","RE EDITION","CLEO","GALLERIA","SAFFIANO","NYLON","HOBO","BUCKET","SYMBOLE","MOON","TRIANGLE"],
-      "BOTTEGA VENETA": ["CASSETTE","MINI JODIE","JODIE","ANDIAMO","ARCO","POUCH","LOOP","SARDINE","KNOT","POINT"],
-      "SAINT LAURENT": ["LOULOU","NIKI","SUNSET","KATE","COLLEGE","SAC DE JOUR","PUFFER","LE 5 A 7","ICARE","SOLFERINO","CASSANDRE","MANHATTAN","JAMIE"],
-      "BALENCIAGA": ["HOURGLASS","LE CAGOLE","CAGOLE","NEO CLASSIC","CITY","VILLIE","DOWNTOWN","CRUSH","RODEO","BEL AIR","VILLE"],
-      "LOEWE": ["PUZZLE","HAMMOCK","GATE","BALLOON","FLAMENCO","AMAZONA","BRACELET POUCH","LUNA","PASEO","GOYA"],
-      "FENDI": ["BAGUETTE","PEEKABOO","SUNSHINE","MON TRESOR","FIRST","KAN I","BY THE WAY","ZUCCHINO","ZUCCA"],
-      "BURBERRY": ["LOLA","POCKET","TB BAG","NOTE","FREYA","OLYMPIA","BANNER"],
-      "GOYARD": ["SAINT LOUIS","ARTOIS","ANJOU","BELLECHASSE"]
-    };
-    const BRAND_ALIASES = {"YVES SAINT LAURENT":"SAINT LAURENT","BURBERRY LONDON":"BURBERRY"};
-    const CN_ALIASES = {"花園派對":"GARDEN PARTY","柏金":"BIRKIN","凱莉":"KELLY","康康":"CONSTANCE","菜籃子":"PICOTIN","馬鞍":"SADDLE","貝殼":"ALMA","凱旋門":"TRIOMPHE","笑臉":"LUGGAGE","雲朵":"POUCH","編織":"CASSETTE","沙漏":"HOURGLASS","機車":"CITY","法棍":"BAGUETTE"};
-    // 型號代碼備援（與 bargain_score.py 同步）：2nd STREET 標題缺型號名稱，
-    // 改以品牌型號代碼分組；只收格式明確的品牌，序號/日期碼/條碼不收
-    const MODEL_CODE_RES = {
-      "LOUIS VUITTON": /\b([MN]\d{5})\b/,
-      "CHANEL": /\b(A\d{5})\b/,
-      "GUCCI": /\b(\d{6})\b/,
-      "SAINT LAURENT": /\b(\d{6})\b/,
-      "BOTTEGA VENETA": /\b(\d{6})\b/,
-      "FENDI": /\b(8B[A-Z]\d{3})\b/
-    };
-    function extractModel(brand, title) {
-      const raw = title || "";
-      const t = raw.toUpperCase().replace(/CITYLINK/g, " ").replace(/【[^】]*店】/g, " ");
-      const brandKey = BRAND_ALIASES[(brand || "").toUpperCase()] || (brand || "").toUpperCase();
-      const cands = MODEL_DICT[brandKey] || [];
-      const sizeMatch = t.match(/\b(1[5-9]|2[0-9]|3[0-9]|4[0-5])\b/);
-      const size = sizeMatch ? sizeMatch[1] : "";
-      const codeMatch = MODEL_CODE_RES[brandKey] ? t.match(MODEL_CODE_RES[brandKey]) : null;
-      const code = codeMatch ? codeMatch[1] : null;
-      for (const [cn, en] of Object.entries(CN_ALIASES)) {
-        if (raw.includes(cn) && cands.includes(en)) return { model: en, size, brandKey, code };
-      }
-      for (const m of [...cands].sort((a, b) => b.length - a.length)) {
-        if (t.includes(m)) return { model: m, size, brandKey, code };
-      }
-      return { model: null, size, brandKey, code };
-    }
-    function computeBargainScores(items) {
-      // core 已寫入撿漏欄位（即使值是 null）就完全信任 core，不在前端重算，
-      // 避免兩邊邏輯漂移、或公開延遲拿掉欄位的商品被前端算回來
-      if (items.some((it) => "bargain_score" in it)) return;
-      const groups = new Map();
-      const sizedGroups = new Map();
-      const addTo = (map, key, it) => {
-        if (!map.has(key)) map.set(key, []);
-        map.get(key).push(it);
-      };
-      // 先學「型號代碼 -> 型號名稱」對照（至少 2 票且無歧義），與 core 同邏輯
-      const codeVotes = new Map();
-      for (const it of items) {
-        const { model, brandKey, code } = extractModel(it.brand, it.title || it.name || "");
-        if (!model || !code) continue;
-        const k = `${brandKey}|${code}`;
-        if (!codeVotes.has(k)) codeVotes.set(k, new Map());
-        const v = codeVotes.get(k);
-        v.set(model, (v.get(model) || 0) + 1);
-      }
-      const codeToModel = new Map();
-      for (const [k, v] of codeVotes) {
-        if (v.size === 1 && [...v.values()][0] >= 2) codeToModel.set(k, [...v.keys()][0]);
-      }
-      for (const it of items) {
-        const ex = extractModel(it.brand, it.title || it.name || "");
-        let { model, size } = ex;
-        const { brandKey, code } = ex;
-        if (!model && code) {
-          model = codeToModel.get(`${brandKey}|${code}`) || `CODE:${code}`;
-          size = "";
-        }
-        const price = Number(it.price || 0);
-        it._modelKey = model ? `${brandKey}|${model}` : null;
-        it._sizedKey = model && size ? `${it._modelKey}|${size}` : null;
-        if (it._modelKey && price >= 3000) {
-          addTo(groups, it._modelKey, it);
-          if (it._sizedKey) addTo(sizedGroups, it._sizedKey, it);
-        }
-      }
-      const statsOf = (map) => {
-        const stats = new Map();
-        for (const [key, g] of map) {
-          if (g.length < 5) continue;
-          const prices = g.map((x) => Number(x.price)).sort((a, b) => a - b);
-          const mid = Math.floor(prices.length / 2);
-          const median = prices.length % 2 ? prices[mid] : (prices[mid - 1] + prices[mid]) / 2;
-          const pct = (q) => prices[Math.min(prices.length - 1, Math.max(0, Math.round(q * (prices.length - 1))))];
-          stats.set(key, { median, p25: pct(0.25), p75: pct(0.75), n: g.length });
-        }
-        return stats;
-      };
-      const stats = statsOf(groups);
-      const sizedStats = statsOf(sizedGroups);
-      for (const it of items) {
-        // 同尺寸樣本夠多就用同尺寸行情（Speedy 20/30 差一倍），不足退回全型號
-        const sizedSt = it._sizedKey ? sizedStats.get(it._sizedKey) : null;
-        const st = sizedSt || (it._modelKey && stats.get(it._modelKey)) || null;
-        const price = Number(it.price || 0);
-        if (!st || price < 3000) { it.confidence = it.confidence || "low"; continue; }
-        const discount = (st.median - price) / st.median * 100;
-        it.discount_pct = Math.round(discount * 10) / 10;
-        it.market_median = Math.round(st.median);
-        it.sample_size = st.n;
-        it.bargain_label = discount >= 40 ? "🔥 撿漏" : discount >= 20 ? "👍 低於行情" : discount >= -10 ? "一般" : "偏貴";
-        it.bargain_score = Math.max(0, Math.min(100, Math.round(
-          discount >= 0 ? 50 + Math.min(discount, 60) / 60 * 45
-                        : 50 + Math.max(discount, -50) / 50 * 30)));
-        // 評分 v2：區間估價＋信心（與 bargain_score.py 同公式）
-        it.est_low = Math.round(st.p25);
-        it.est_high = Math.round(st.p75);
-        let conf = st.n >= 15 ? "high" : st.n >= 8 ? "medium" : "low";
-        if (!sizedSt || (st.p75 - st.p25) / st.median > 0.8)
-          conf = { high: "medium", medium: "low", low: "low" }[conf];
-        it.confidence = conf;
-      }
-    }
-    const isBargain = (item) => (item.discount_pct || 0) >= 40;
+    // ---- 撿漏評分 ----
+    // 一律用 core（bargain_score.py）寫進 results.json 的結果，前端不重算：
+    // 同款判斷（款式＋尺寸＋材質）只維護一份，沒有欄位的商品就是「湊不到同款、不評分」。
+    // 🔥 只認 core 給的標籤：低於同款 40% 以上而且信心不是低。
+    const isBargain = (item) => String(item.bargain_label || "").includes("撿漏");
     const isFresh = (item) => Boolean(item.is_fresh_scan);
     const getPrice = (item) => Number(item.price || 0);
 
@@ -1036,7 +917,7 @@
       } else if (state.sort === "price_desc") {
         list.sort((a, b) => getPrice(b) - getPrice(a));
       } else if (state.sort === "bargain") {
-        list.sort((a, b) => ((b.discount_pct ?? -999) - (a.discount_pct ?? -999)) || (getPrice(a) - getPrice(b)));
+        list.sort((a, b) => (isBargain(b) - isBargain(a)) || ((b.discount_pct ?? -999) - (a.discount_pct ?? -999)) || (getPrice(a) - getPrice(b)));
       }
 
       const moreWrap = document.getElementById("moreWrap");
@@ -1080,7 +961,6 @@
         if (!isManual && updated && updated === lastUpdated) return;
         lastUpdated = updated;
         allItems = Array.isArray(data.items) ? data.items : [];
-        computeBargainScores(allItems);
         document.getElementById("emptyText").textContent = "沒有符合條件的包款";
         renderNotify(data.notify);
 

@@ -120,7 +120,7 @@
     <p class="sub" style="margin-top:14px">上面只挑信心中／高、樣本數 ≥ 8、價格 ≥ NT$5,000、低於行情 40–70% 的案例；全部撿漏在<a href="./" style="color:var(--gold);font-weight:700">圖鑑的 🔥 篩選</a>裡。低於行情超過 65% 的，品相請先確認。</p>
 
     <h2>歷史戰績：2026/12/17 – 12/27</h2>
-    <p class="sub">用這 11 天每天約 19:35–20:05（台北時間）存下的公開資料快照重建，每個數字都查得到出處。</p>
+    <p class="sub">用這 11 天每天約 19:35–20:05（台北時間）存下的公開資料快照重建，每個數字都查得到出處。<b>這段用的是舊的比價方式</b>（只分型號、沒有細分款式與材質），現在的標準更嚴，件數會少很多。</p>
     <div class="stats">
       <div class="stat"><div class="num">91</div><div class="lab">期間出現過的 🔥 撿漏（不重複）</div></div>
       <div class="stat"><div class="num">-58.3%</div><div class="lab">撿漏低於同款中位的中位數</div></div>
@@ -237,8 +237,8 @@
     <h2>評分方法（公開版）</h2>
     <div class="method">
       <ul style="margin:0;padding-left:20px">
-        <li>同品牌、同型號分組；同尺寸樣本夠多時優先用同尺寸（Speedy 20 和 30 行情差一倍，不能混算）。</li>
-        <li>行情 = 該組在架商品價格的<b>中位數</b>，樣本至少 5 件才評分；低於中位 40% 以上標 🔥 撿漏。</li>
+        <li>只跟<b>同款式、同尺寸、同材質</b>的包比（Speedy 20 和 30、帆布和水波紋牛皮都分開算）；標題看不出是哪一款的就不評分。</li>
+        <li>行情 = 該組在架商品價格的<b>中位數</b>，樣本至少 5 件才評分；低於中位 40% 以上、樣本至少 8 件且信心中以上，才標 🔥 撿漏。</li>
         <li>信心依樣本數與價格分散程度分高／中／低，卡片上都標了樣本數 n，你可以自己判斷可不可信。</li>
         <li>中位數是在架價格分布，<b>不是成交價</b>，也不保證轉售獲利；品相、配件、真偽請自行向來源站確認。</li>
       </ul>
@@ -293,7 +293,7 @@
         if (!res.ok) throw new Error(res.status);
         const data = await res.json();
         const items = data.items || [];
-        const bargains = items.filter((i) => (i.discount_pct || 0) >= 40);
+        const bargains = items.filter((i) => String(i.bargain_label || "").includes("撿漏"));
         const scorable = items.filter((i) => i.market_median).length;
         const discs = bargains.map((i) => i.discount_pct).sort((a, b) => a - b);
         const med = discs.length ? discs[Math.floor(discs.length / 2)] : 0;

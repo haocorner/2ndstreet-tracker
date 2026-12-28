@@ -73,7 +73,7 @@ const srcOf = it => { const s = String(it.source || '').toLowerCase();
   return (s === 'eco' || s === 'ecoring' || s === 'eco-ring' || it.tags?.includes('eco')) ? 'eco' : '2ndstreet'; };
 const isDrop = it => Boolean(it.price_dropped || it.is_price_drop || it.tags?.some(t => t === 'sale' || t === 'bargain-sale'));
 const isNew = it => !isDrop(it) && Boolean(it.is_new ?? it.tags?.includes('new'));
-const isBargain = it => (it.discount_pct || 0) >= 40;
+const isBargain = it => String(it.bargain_label || '').includes('撿漏');
 const bySrc = {}; items.forEach(i => bySrc[srcOf(i)] = (bySrc[srcOf(i)] || 0) + 1);
 R.metrics = {
   checked_at_taipei: new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false }),
