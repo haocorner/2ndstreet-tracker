@@ -3,7 +3,7 @@
 //       所有控制項逐一點擊（來源/狀態分頁、品牌、排序、搜尋、品類/尺寸/價格/評分、
 //       ⭐只看我的🔥、訂閱面板、重新整理、顯示更多、空結果）、篩選筆數與 results.json
 //       實算一致、延遲標示、免責聲明、OG 分享預覽、深色模式、偏好還原、iOS 輸入框縮放。
-//   node tools/sweep.mjs              # 線上站 https://playhere888-cat.github.io/2ndstreet-tracker/
+//   node tools/sweep.mjs              # 線上站 https://haocorner.github.io/2ndstreet-tracker/
 //   node tools/sweep.mjs --local      # 本機 repo 根目錄（推送前；index.html + results.json）
 //   選項：--widths=390,1280  --shots=目錄（存截圖）  --url=網址
 //         --via-fetch  Chromium 直連外網被擋時，改由 Node 抓取後餵給瀏覽器渲染（內容仍是線上站）
@@ -21,7 +21,7 @@ const arg = k => { const a = process.argv.find(x => x === '--' + k || x.startsWi
 const LOCAL = !!arg('local');
 const WIDTHS = String(arg('widths') || '390,1280').split(',').map(Number);
 const SHOTS = arg('shots');
-const LIVE = String(arg('url') || 'https://playhere888-cat.github.io/2ndstreet-tracker/');
+const LIVE = String(arg('url') || 'https://haocorner.github.io/2ndstreet-tracker/');
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function findChrome() {

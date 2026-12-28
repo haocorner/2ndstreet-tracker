@@ -226,7 +226,7 @@ def check_counts(state, counts):
     return found
 
 
-CORE_REPO = "playhere888-cat/2ndstreet-tracker-core"
+CORE_REPO = "haocorner/2ndstreet-tracker-core"
 
 
 def core_pending():

@@ -3,10 +3,10 @@
 // GitHub 內建排程（*/30，實際中位間隔約 114 分鐘）留作備援，不用刪。
 //
 // 需要的 secret（wrangler secret put GH_TOKEN）：
-//   GitHub fine-grained PAT，只給 playhere888-cat/2ndstreet-tracker
+//   GitHub fine-grained PAT，只給 haocorner/2ndstreet-tracker
 //   的 Actions: Read and write 權限，其他一律不給。
 
-const OWNER = "playhere888-cat";
+const OWNER = "haocorner";
 const REPO = "2ndstreet-tracker";
 const WORKFLOW = "crawl.yml";
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;

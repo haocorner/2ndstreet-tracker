@@ -16,7 +16,7 @@ const arg = k => { const a = process.argv.find(x => x === '--' + k || x.startsWi
 const LOCAL = !!arg('local');
 const WIDTHS = String(arg('widths') || '390,1280').split(',').map(Number);
 const SHOTS = arg('shots');
-const LIVE = String(arg('url') || 'https://playhere888-cat.github.io/2ndstreet-tracker/proof.html');
+const LIVE = String(arg('url') || 'https://haocorner.github.io/2ndstreet-tracker/proof.html');
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function findChrome() {
@@ -58,7 +58,7 @@ const ok = (cond, name, detail = '') => {
 
 // results.json 實算（與頁面同邏輯）
 const dataBase = LOCAL && !fs.existsSync(path.join(root, 'results.json'))
-  ? 'https://playhere888-cat.github.io/2ndstreet-tracker/' : base;
+  ? 'https://haocorner.github.io/2ndstreet-tracker/' : base;
 const data = await (await fetch(new URL('results.json', dataBase), { headers: { 'user-agent': 'Mozilla/5.0 sweep-proof' } })).json();
 const items = data.items || [];
 const bargains = items.filter(i => String(i.bargain_label || '').includes('撿漏'));
