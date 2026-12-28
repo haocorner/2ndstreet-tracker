@@ -87,7 +87,7 @@ for (const width of WIDTHS) {
     goneCards: [...document.querySelectorAll('.card .status')].filter(e => e.textContent.includes('不在架上')).length,
     dailyBars: document.querySelectorAll('#dailyBars .bar-wrap').length,
     trialLinks: [...document.querySelectorAll('a')].filter(a => a.href.includes('t.me/playhere888_trial2_bot')).length,
-    honestSpeed: document.body.textContent.includes('每 30 分鐘掃描') && !/一上架或降價就通知|即時推播|即時通知/.test(document.body.textContent),
+    honestSpeed: document.body.textContent.includes('約每 10 分鐘掃描') && !/一上架或降價就通知|即時推播|即時通知/.test(document.body.textContent),
     hasDisclaimer: document.body.textContent.includes('消失不等於成交') || document.body.textContent.includes('消失≠售出'),
     hasMethod: document.body.textContent.includes('中位數') && document.body.textContent.includes('樣本至少 5 件'),
     has91: document.body.textContent.includes('91'),
@@ -102,7 +102,7 @@ for (const width of WIDTHS) {
   ok(m.goneCards === 9, `${tag} 歷史精選案例 9 件`, String(m.goneCards));
   ok(m.dailyBars === 11, `${tag} 每日長條 11 天`, String(m.dailyBars));
   ok(m.trialLinks >= 2, `${tag} 試用 CTA`, String(m.trialLinks));
-  ok(m.honestSpeed, `${tag} 推播速度誠實文案（30分鐘掃描、無即時宣稱）`);
+  ok(m.honestSpeed, `${tag} 推播速度誠實文案（約10分鐘掃描、無即時宣稱）`);
   ok(m.hasDisclaimer && m.hasMethod && m.has91, `${tag} 免責/方法/歷史數字`);
   ok(m.overflow <= 1, `${tag} 無橫向溢出`, `overflow=${m.overflow}`);
   ok(errors.length === 0, `${tag} 無 console/page 錯誤`, errors.slice(0, 3).join(' | '));

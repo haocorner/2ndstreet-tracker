@@ -66,9 +66,9 @@ export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(maybeDispatch(env).then((r) => console.log(r)));
   },
-  // 手動測試：部署後打開 worker 網址即可觸發一次檢查
-  async fetch(request, env) {
-    const result = await maybeDispatch(env);
-    return new Response(result, { headers: { "content-type": "text/plain" } });
+  // 網址是公開的，打開它什麼都不做：掃描只由上面的定時器觸發。
+  // 要手動掃描請到 GitHub Actions 按 Run workflow（要登入才能按）。
+  async fetch() {
+    return new Response("not found", { status: 404 });
   },
 };

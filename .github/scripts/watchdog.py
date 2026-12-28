@@ -226,6 +226,36 @@ def check_counts(state, counts):
     return found
 
 
+CORE_REPO = "playhere888-cat/2ndstreet-tracker-core"
+
+
+def core_pending():
+    """私人爬蟲 main 有、live 還沒有的提交 sha。查不到就當作沒有，不影響爬蟲。"""
+    token = os.environ.get("CORE_REPO_TOKEN")
+    if not token:
+        return []
+    try:
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{CORE_REPO}/compare/live...main",
+            headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            commits = json.loads(resp.read().decode()).get("commits") or []
+        return [c["sha"] for c in commits]
+    except Exception as e:
+        print(f"[看門狗] 查不到爬蟲上線版本：{redact(str(e))}")
+        return []
+
+
+def check_core_live(state, pending):
+    """同一個新版本連續兩輪都還沒上線才提醒（第一輪可能只是測試還在跑）。"""
+    head = pending[-1] if pending else None
+    seen, state["core_pending"] = state.get("core_pending"), head
+    if head and head == seen:
+        return [("core_not_live", "爬蟲有新版本沒上線",
+                 f"{len(pending)} 個更新沒通過測試或測試沒跑，目前仍用上一個正常版本。")]
+    return []
+
+
 def mode_job(state, steps, lines):
     found = []
     failed_steps = [sid for sid, info in steps.items() if (info or {}).get("outcome") == "failure" and sid in STEP_LABELS]
@@ -236,6 +266,7 @@ def mode_job(state, steps, lines):
         found.append(("timeout", "爬蟲執行逾時或被中止", "超過 20 分鐘仍未跑完，這一輪資料沒有更新。"))
     found += scan_log(lines)
     found += check_counts(state, parse_counts(lines))
+    found += check_core_live(state, core_pending())
     report(state, found)
     # 整次執行的失敗已在這裡說清楚（或今天提醒過）：workflow_run 那邊就不再重複發
     if any(already_alerted(state, k) for k, _, _ in found if k.startswith("step_") or k == "timeout"):

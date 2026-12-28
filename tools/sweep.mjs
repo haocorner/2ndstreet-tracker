@@ -241,14 +241,15 @@ for (const width of WIDTHS) {
   ok(tagline.includes('三站聚合') && tagline.includes('撿漏評分'), `${tag} 價值主張`, tagline);
   const trialTop = await page.evaluate(() => document.querySelector('.title-actions a[href="https://t.me/playhere888_trial2_bot"]')?.textContent || '');
   ok(trialTop.includes('免費試用'), `${tag} 首屏試用入口`, trialTop);
-  const bodyCopy = await page.evaluate(() => document.body.innerText);
-  ok(bodyCopy.includes('每 30 分鐘掃描') && !/一上架或降價就即時通知|即時推播|即時上新推播/.test(bodyCopy), `${tag} 推播速度誠實文案（30分鐘掃描、無即時宣稱）`);
+  const bodyCopy = await page.evaluate(() => document.body.textContent); // 文案在收合的訂閱面板裡，innerText 讀不到
+  ok(bodyCopy.includes('約每 10 分鐘掃描') && !/一上架或降價就即時通知|即時推播|即時上新推播/.test(bodyCopy), `${tag} 推播速度誠實文案（約10分鐘掃描、無即時宣稱）`);
   const firstScreen = await page.evaluate(() => {
     const vh = innerHeight;
     const cards = [...document.querySelectorAll('#grid .card')].map(c => c.getBoundingClientRect());
     const head = document.querySelector('.masthead').getBoundingClientRect().height;
     const bar = document.querySelector('.controls-bar').getBoundingClientRect().height;
-    return { full: cards.filter(r => r.top >= 0 && r.bottom <= vh).length,
+    return { // 容許 24px：同一排只要有一張多一行撿漏說明就會整排變高，差幾 px 不算壞
+             full: cards.filter(r => r.top >= 0 && r.bottom <= vh + 24).length,
              visible: cards.filter(r => r.top < vh && r.bottom > 0).length,
              firstTop: Math.round(cards[0]?.top || 0), pct: Math.round((head + bar) / vh * 100) };
   });
