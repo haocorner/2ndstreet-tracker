@@ -328,7 +328,9 @@ for (const width of WIDTHS) {
   await page.click('#activeChips .active-chip'); await page.waitForTimeout(250);
   ok((await page.locator('#filterCountBadge').innerText()) === '0', `${tag} 點標籤移除篩選`);
   await page.selectOption('#discountFilter', '40'); await page.waitForTimeout(250);
-  ok(await cards(page) === Math.min(R.metrics.bargains40, 60), `${tag} 評分篩選40%+`, `cards=${await cards(page)}`);
+  // 折數篩選看折數，不看 🔥：信心低的 40%+ 不標 🔥，但仍會被篩出來（2026-12-28 比價規則）
+  const off40 = items.filter(i => (i.discount_pct || 0) >= 40).length;
+  ok(await cards(page) === Math.min(off40, 60), `${tag} 評分篩選40%+`, `cards=${await cards(page)} 應為 ${Math.min(off40, 60)}`);
   await page.selectOption('#discountFilter', '0'); await page.waitForTimeout(200);
   for (const [id, val] of [['#catFilter', '肩背'], ['#sizeFilter', 'small']]) {
     await page.selectOption(id, val); await page.waitForTimeout(250);
