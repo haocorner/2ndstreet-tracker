@@ -3,7 +3,7 @@
 版本：2026-12-28。開工前先讀全域偏好，再讀本檔；衝突時本檔優先。
 
 ## 專案
-- 公開 repo：playhere888-cat/2ndstreet-tracker；核心在私人 repo。
+- 公開 repo（2026-12-28 帳號由 playhere888-cat 改名）：haocorner/2ndstreet-tracker；核心在私人 repo。
 - 監測 2nd STREET／ECO 等二手精品上架，撿漏評分＋Telegram／Discord 通知，往訂閱變現走。
 
 ## 鐵則

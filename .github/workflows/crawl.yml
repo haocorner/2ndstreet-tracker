@@ -43,7 +43,7 @@ jobs:
         id: core
         uses: actions/checkout@v5
         with:
-          repository: playhere888-cat/2ndstreet-tracker-core
+          repository: haocorner/2ndstreet-tracker-core
           # 只用測試通過的版本：私人專案 main 的測試全過才會推進 live（見 AGENTS.md「上線方式」）
           ref: live
           token: ${{ secrets.CORE_REPO_TOKEN }}
