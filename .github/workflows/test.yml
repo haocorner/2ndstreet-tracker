@@ -28,8 +28,4 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.66.1
           npx playwright install --with-deps chromium
-      - name: 圖鑑網頁（手機＋電腦寬度，逐一點過）
-        run: node tools/sweep.mjs --local --shots=shots
-      - name: 撿漏戰績頁
-        if: ${{ !cancelled() }}
-        run: node tools/sweep-proof.mjs --local --shots=shots
+      - run: node tools/diag.mjs

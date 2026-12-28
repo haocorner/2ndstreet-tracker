@@ -1,0 +1,4 @@
+import http from 'node:http';import fs from 'node:fs';import {chromium} from 'playwright';
+const s=http.createServer((q,r)=>{const p='.'+new URL(q.url,'http://x').pathname.replace(/\/$/,'/index.html');if(!fs.existsSync(p)){r.writeHead(404);return r.end()}r.end(fs.readFileSync(p))}).listen(8123);
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:900}});await p.goto('http://127.0.0.1:8123/');await p.waitForSelector('#grid .card');await p.waitForTimeout(3000);
+console.log('DIAG',JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('#grid .card')].slice(0,5).map(c=>{const r=c.getBoundingClientRect();return {t:r.top|0,b:r.bottom|0,w:r.width|0,kids:[...c.children].map(k=>[k.className,k.getBoundingClientRect().height|0]),txt:c.innerText.slice(0,160)}}))));await b.close();s.close();
