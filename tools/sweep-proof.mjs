@@ -61,7 +61,7 @@ const dataBase = LOCAL && !fs.existsSync(path.join(root, 'results.json'))
   ? 'https://playhere888-cat.github.io/2ndstreet-tracker/' : base;
 const data = await (await fetch(new URL('results.json', dataBase), { headers: { 'user-agent': 'Mozilla/5.0 sweep-proof' } })).json();
 const items = data.items || [];
-const bargains = items.filter(i => (i.discount_pct || 0) >= 40);
+const bargains = items.filter(i => String(i.bargain_label || '').includes('撿漏'));
 const topCount = bargains.filter(i => ['medium', 'high'].includes(i.confidence) && (i.sample_size || 0) >= 8 && i.discount_pct <= 70 && i.price >= 5000).length;
 R.metrics = { results_updated: data.updated || '', items: items.length, bargains: bargains.length, live_top_expected: Math.min(12, topCount) };
 
