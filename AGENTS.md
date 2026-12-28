@@ -1,6 +1,6 @@
 # 2ndstreet-tracker（精品包爬蟲）— 專案規則
 
-版本：2026-12-20。開工前先讀全域偏好，再讀本檔；衝突時本檔優先。
+版本：2026-12-28。開工前先讀全域偏好，再讀本檔；衝突時本檔優先。
 
 ## 專案
 - 公開 repo：playhere888-cat/2ndstreet-tracker；核心在私人 repo。
@@ -16,6 +16,14 @@
 
 ## 驗證
 - 改完看連續多次實際執行與通知送達才回報恢復；分清備好／已推送／已上線。
+
+## 上線方式（2026-12-28）
+- 爬蟲：`crawl.yml` 固定讀私人專案的 `live` 分支。改爬蟲推到私人專案 `main` → 自動測試全過才推進 `live` → 下一輪掃描生效。不要手動改 `live`，也不要把 `ref: live` 拿掉。
+- 推完要看私人專案的 Actions 綠燈、`live` 等於 `main`，才能說「已上線」。測試沒過時爬蟲照跑上一個版本，連續兩輪沒上線看門狗會私訊。退版用 `git revert` 推 `main`。
+- 網頁、流程、觸發器：開 PR，等「上線前檢查」綠燈再合併。**直接推 `main` 會馬上上線，測試擋不住**（網頁和 Cloudflare 都是推 `main` 自動部署）。
+- 本機可先跑：`node tools/test-trigger.mjs`、`python3 .github/scripts/test_watchdog.py`、`node tools/sweep.mjs --local`、`node tools/sweep-proof.mjs --local`。
+- 掃描頻率文案寫「約每 10 分鐘」（2026-12-28 起觸發器 10 分鐘一次），不寫「即時」。改頻率時，觸發器、爬蟲間隔、`index.html`、`proof.html`、兩支 sweep 要一起改。
+- 觸發器網址是公開的，打開不能有任何動作；手動掃描走 GitHub Actions 的 Run workflow。
 
 ## 共通 skills（2026-12-20）
 - `skills/verify-before-claim/SKILL.md`：宣稱完成前附證據，分清備好／推送／上線。

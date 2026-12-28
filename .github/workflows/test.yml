@@ -1,0 +1,41 @@
+name: 上線前檢查
+
+# 改網頁、流程、觸發器時自動測試。爬蟲每輪提交的 results.json 不觸發。
+# 不放任何金鑰，也不會真的推播或觸發掃描。
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore: ['results.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: 觸發器
+        run: node tools/test-trigger.mjs
+      - name: 看門狗
+        run: python3 .github/scripts/test_watchdog.py
+      - name: 安裝瀏覽器
+        run: |
+          npm install --no-save --no-package-lock playwright@1.66.1
+          npx playwright install --with-deps chromium
+      - name: 圖鑑網頁（手機＋電腦寬度，逐一點過）
+        run: node tools/sweep.mjs --local
+      - name: 撿漏戰績頁
+        if: ${{ !cancelled() }}
+        run: node tools/sweep-proof.mjs --local

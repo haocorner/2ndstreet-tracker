@@ -242,7 +242,7 @@ for (const width of WIDTHS) {
   const trialTop = await page.evaluate(() => document.querySelector('.title-actions a[href="https://t.me/playhere888_trial2_bot"]')?.textContent || '');
   ok(trialTop.includes('免費試用'), `${tag} 首屏試用入口`, trialTop);
   const bodyCopy = await page.evaluate(() => document.body.innerText);
-  ok(bodyCopy.includes('每 30 分鐘掃描') && !/一上架或降價就即時通知|即時推播|即時上新推播/.test(bodyCopy), `${tag} 推播速度誠實文案（30分鐘掃描、無即時宣稱）`);
+  ok(bodyCopy.includes('約每 10 分鐘掃描') && !/一上架或降價就即時通知|即時推播|即時上新推播/.test(bodyCopy), `${tag} 推播速度誠實文案（約10分鐘掃描、無即時宣稱）`);
   const firstScreen = await page.evaluate(() => {
     const vh = innerHeight;
     const cards = [...document.querySelectorAll('#grid .card')].map(c => c.getBoundingClientRect());
